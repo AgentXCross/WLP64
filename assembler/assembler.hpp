@@ -88,7 +88,7 @@ private:
     static std::vector<Token> tokenize_line(const std::string &line);
 
     /**
-     * ASSIGNMENT 2
+     * ASSIGNMENT 3
      * @brief Builds the symbol table mapping each label to an address
      * Assumes the program starts at address 0x00
      * 
@@ -114,7 +114,7 @@ private:
     */
     static void resolve_and_validate_line(
         std::vector<Token> &line,
-        const std::map<std::string, std::uint64_t> &labels,
+        const std::map<std::string, std::uint64_t> &symbol_table,
         std::uint64_t current_address
     );
 
@@ -123,7 +123,8 @@ public:
 
     /**
      * @brief Assembles an entire ARM64 assembly program. 
-              For each line, calls (in this order) tokenize_line, build_symbol_table, resolve_and_validate_line, compile_line
+              For each line, calls (in this order) tokenize_line, resolve_and_validate_line, compile_line
+              build_symbol_table is called once to determine at which address a label is declared
      * @param source The assembly source code.
      * @return The resulting little-endian machine code.
      */

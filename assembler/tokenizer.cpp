@@ -212,6 +212,16 @@ std::vector<Token> ARM64Assembler::tokenize_line(const std::string &line) {
             continue;
         }
 
+        // skip comments
+        if (i + 1 < k && line[i] == '/' && line[i + 1] == '/') {
+            if (!lexeme.empty()) {
+                require(curr.accepting, "ERROR: Invalid assembly line");
+                tokens.push_back({return_kind(curr.state_name), lexeme});
+            }
+
+            break;
+        }
+
         State next{};
 
         if (i == k) {
