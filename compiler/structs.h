@@ -1,0 +1,77 @@
+// Structures used by the Compiler
+#pragma once 
+
+#include <cstdint>
+#include <memory>
+#include <string>
+#include <unordered_map>
+#include <variant>
+#include <vector>
+
+namespace WLP64::Compiler {
+
+enum class Type {
+    LONG,
+    LONG_STAR,
+    NONE
+};
+
+struct Rule { // CFG production rule
+    std::string lhs;
+    std::vector<std::string> rhs;
+};
+
+struct Token {
+    std::string kind;
+    std::string lexeme;
+};
+
+struct Node { // Parse tree node 
+    std::variant<Rule, Token> data; // Rule implies a 
+    std::vector<std::unique_ptr<Node>> children;
+    Type type{Type::NONE};
+
+    bool is_leaf_node() const {
+        if (std::holds_alternative<Token>(data)) return true;
+        return false;
+    }
+};
+
+struct ProcedureInfo {
+    std::vector<Type> param_types;
+    std::unordered_map<std::string, Type> symbol_table;
+    int declaration_order{0};
+};
+
+struct Register {
+    std::size_t reg{0};
+
+    explicit Register(std::size_t r): reg{r} {
+        if (r > 32) {
+            throw std::invalid_argument("Invalid register");
+        }
+    }
+
+    std::string str() const {
+        return "x" + std::to_string(reg);
+    }
+};
+
+struct Variable {
+    Type type{Type::NONE};
+    int offset{0}; // offset from x29 (FP)
+    Register ref{32}; 
+};
+
+struct StackFrame {
+    std::unordered_map<std::string, Variable> variables{};
+    int parameter_count{0};
+    int allocated_registers{0};
+};
+
+struct CodeGenContext {
+    std::unordered_map<std::string, StackFrame> frames{};
+    int label_counter{0}; // for label creation
+};
+
+}
