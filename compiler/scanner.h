@@ -23,6 +23,7 @@ struct DFATransition {
 
 struct DFA {
     std::vector<char> alphabet;
+    std::string initial_state;
     std::vector<DFAState> states;
     std::vector<DFATransition> transitions;
 };
@@ -42,17 +43,13 @@ DFAState delta(const DFAState &s, char symbol, const DFA &dfa);
 
 // Runs Simplified Maximal Munch on a line of WLP4 line of code
 // Returns a vector of tokens
-// Handles comments (//)
-std::vector<Token> smm(const DFA &dfa, const std::string &wlp4_line, const std::string &initial_state);
+// Handles comments (//) and leading whitespaces
+std::vector<Token> smm(const DFA &dfa, int line_num, const std::string &wlp4_line);
 
 // Constructs the DFA using the DFA definition from wlp4dfa.h
 DFA construct_dfa();
 
 // main function, converts WLP4 source code from a source to sequence of tokens
-std::vector<Token> scanner_main(
-    const DFA &dfa, 
-    std::istream &source, 
-    const std::string &initial_state = std::string{"start"}
-);
+std::vector<Token> scanner_main(std::istream &source);
 
 }
