@@ -1,4 +1,4 @@
-<img src="title.png" alt="WLP64" width="300">
+<img src="WLP64.png" alt="WLP64" width="450">
 
 **Still in development**
 
