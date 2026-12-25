@@ -109,8 +109,12 @@ DFAState delta(const DFAState &s, char symbol, const DFA &dfa) {
     return next_state;
 }
 
-std::vector<Token> smm(const DFA &dfa, int line_num, const std::string &wlp4_line) {
+std::vector<Token> smm(const DFA &dfa, int line_num, std::string &wlp4_line) {
     std::vector<Token> tokens{};
+
+    // strip the comment
+    std::size_t comment_pos{wlp4_line.find("//")};
+    wlp4_line = wlp4_line.substr(0, comment_pos);
 
     if (wlp4_line.empty()) return tokens;
 
@@ -126,9 +130,6 @@ std::vector<Token> smm(const DFA &dfa, int line_num, const std::string &wlp4_lin
             if (i == k) return tokens;
             continue;
         }
-
-        // check comments, immediately return on comments
-        if (i + 1 < k && wlp4_line.at(i) == '/' && wlp4_line.at(i + 1) == '/') return tokens;
 
         // determine the next state
         DFAState next_state{};
@@ -197,7 +198,10 @@ DFA construct_dfa() {
         if (s == ".TRANSITIONS") break;
 
         bool accepting{false};
-        if (s.size() > 0 && s.back() == '!') accepting = true;
+        if (s.size() > 0 && s.back() == '!') {
+            accepting = true;
+            s.pop_back();
+        }
 
         if (initial) { 
             initial_state = s;

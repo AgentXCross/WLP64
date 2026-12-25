@@ -44,7 +44,7 @@ DFAState delta(const DFAState &s, char symbol, const DFA &dfa);
 // Runs Simplified Maximal Munch on a line of WLP4 line of code
 // Returns a vector of tokens
 // Handles comments (//) and leading whitespaces
-std::vector<Token> smm(const DFA &dfa, int line_num, const std::string &wlp4_line);
+std::vector<Token> smm(const DFA &dfa, int line_num, std::string &wlp4_line);
 
 // Constructs the DFA using the DFA definition from wlp4dfa.h
 DFA construct_dfa();
