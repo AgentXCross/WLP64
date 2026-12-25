@@ -1,6 +1,57 @@
-# WLP64: WLP4 Compiler, ARM64 Assembler, Linker, Loader, and CPU Emulator
+# WLP64
 
-This repo contains implementations for a WLP4 (Subset of C/C++) compiler, ARM64 assembler (on a subset of instructions), linker, loader, and a CPU emulator, all written in C++17 using a primarily procedural approach.
+**Still in development**
+
+This repo contains implementations for a WLP4 compiler, ARM64 assembler (on a subset of instructions), linker, loader, and a CPU emulator, all written in C++17 using a primarily procedural approach. 
+
+## What is WLP4?
+
+WLP4 (Waterloo Language Plus Pointers Plus Procedures) is a small, staticlly typed, procedural programming language. It is a subset of C/C++ and is pronounced will-p-four. 
+
+WLP4 supports integer arithmetic, pointers/arrays and pointer arithmetic, dynamic memory allocation, conditional statements, while loops, functions/procedures, and recursion. WLP4 consists of 2 types: long and long*. A long is a 8 bytes signed integer, and a long* is a pointer to an object of type long or NULL. 
+
+Instead of the main function being the entry point of a program, a WLP4 program must contain the wain function as the main entry point. The wain function must have exactly 2 parameters. The type of the first parameter can either be long or long*. The type of the second parameter must be a long. When the first parameter is a long*, the input to the program on the command-line is a list of integers. The second parameter implicitly becomes the length of the input array. When the first parameter is a long, the program takes exactly 2 arguments on the command-line.
+
+All procedures in WLP4 must return a long. In all procedures, declarations must always come first and variables cannot be initialized to complex expressions. All if-statements must have a corresponding else-statement, even if its empty. else-if statements do not exist. Array indexing with [] is not allowed, instead pointer arithmetic must be used. There is no unary - operator, negative numbers must be initialized using 0 - x. Global variables are not allowed. Conditions can only use comparisions such as ==, !=, <, ... All procedures can only have one return statement.
+
+`println()` prints an integer in decimal followed by a newline. `putchar()` prints a single byte as a character. `getchar()` reads one character from standard input and returns its value as a long.
+
+Below is an example program showing the restrictive syntax of WLP4:
+``` wlp4
+long sub1(long *arr, long len) {
+    long factor = 0 - 1;
+    long idx = 0;
+
+    while (idx < len) {
+        *(arr + idx) = *(arr + idx) + factor;
+        idx = idx + 1;
+    }
+
+    return factor
+}
+
+long wain(long *arr, long len) {
+    long idx = 0;
+    long another_idx = 0;
+
+    sub1(arr, len);
+
+    long *arr_copy = new long[len];
+    while (idx < len) {
+        *(arr_copy + idx) = *(arr + idx);
+        idx = idx + 1;
+    }
+
+    while (another_idx < len) {
+        println(*(arr_copy + another_idx));
+        another_idx = another_idx + 1;
+    }
+
+    delete[] arr_copy;
+
+    return 0;
+}
+```
 
 ## Root Repo Structure
 ```
@@ -10,28 +61,45 @@ WLP64/
 ├── linker/             # ARMCOM files -> linked executable
 ├── loader/             # Executable -> emulator memory
 ├── emulator/           # ARM64 machine code execution
-├── common/             # ARMCOM format, utilities
+├── shared/             # ARMCOM format, utilities
 ├── tests/              # Unit and integration tests
 ├── examples/           # Example WLP4 and ARM64 programs
-├── wlp64_main.cpp      # Main program
+├── main.cpp            # Main program
 └── README.md
 ```
-(Still in development).
 
-## 1. WLP4 Compiler 
+## WLP4 Compiler 
+
+The job of the compiler is to convert WLP4 code into ARM64 assembly. The process consists of 4 parts. Scanning/Lexical Analysis converts WLP4 code into a sequence of tokens (A token is a 2-tuple (kind, lexeme)) using Simplified Maximal Munch. Parsing/Syntactic Analysis takes the sequence of tokens and WLP4's context-free grammar (CFG) to ensure the order of tokens is synatactically valid. We use SLR(1) parsing (Simplified Left-to-Right Rightmost Derivation with 1 token lookahead) to generate the programs parse tree. Semantic Analysis augments the parse tree to include types, and checks for semantic errors. Code Generation uses the parse tree to generate ARM64 assembly. 
+
 ```
 WLP64/compiler/
 ├── structs.h           # Compiler structures
 ├── rules.h             # CFG production rules
 ├── cfg.h               # WLP4 context-free grammar
-└── 
+├── wlp4dfa.h           # WLP4 DFA definition
+├── utils.h             # Shared utilities
+├── scanner.h/cpp       # Scanning/Lexical Analysis
+├── parser.h/cpp        # Parsing/Syntactic Analysis
+├── semantic.h/cpp      # Semantic Analysis
+├── codegen.h/cpp       # Code Generation
+└── optimizer.h/cpp     # Code Generation Optimizations
 ```
-The job of the compiler is to convert WLP4 code into ARM64 assembly. The process consists
 
-## 2. ARM64 Assembler 
+### Scanning/Lexical Analysis
 
-## 3. Linker and ARMCOM Files 
+### Parsing/Syntactic Analysis
 
-## 4. Loader
+### Semantic Analysis
 
-## 5. CPU Emulator
+### Code Generation
+
+### Optimizations
+
+## ARM64 Assembler 
+
+## Linker and ARMCOM (Object) Files 
+
+## Loader
+
+## CPU Emulator

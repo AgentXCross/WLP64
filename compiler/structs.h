@@ -27,7 +27,7 @@ struct Token {
 };
 
 struct Node { // Parse tree node 
-    std::variant<Rule, Token> data; // Rule implies a 
+    std::variant<Rule, Token> data; // Rule implies internal node, Token implies terminal node
     std::vector<std::unique_ptr<Node>> children;
     Type type{Type::NONE};
 
