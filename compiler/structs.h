@@ -1,12 +1,13 @@
 // Structures used by the Compiler
 #pragma once 
 
-#include <cstdint>
 #include <memory>
 #include <string>
-#include <unordered_map>
+#include <map>
 #include <variant>
 #include <vector>
+#include <optional>
+#include <set>
 
 namespace WLP64::Compiler {
 
@@ -35,6 +36,15 @@ struct Node { // Parse tree node
         if (std::holds_alternative<Token>(data)) return true;
         return false;
     }
+
+    bool is_internal_node() const {
+        return !is_leaf_node();
+    }
+};
+
+struct CFG {
+    std::set<std::string> non_terminals;
+    std::vector<Rule> production_rules;
 };
 
 struct ProcedureInfo {
@@ -60,7 +70,7 @@ struct Register {
 struct Variable {
     Type type{Type::NONE};
     int offset{0}; // offset from x29 (FP)
-    Register ref{32}; 
+    std::optional<Register> ref{std::nullopt}; 
 };
 
 struct StackFrame {
