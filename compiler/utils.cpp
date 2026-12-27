@@ -1,3 +1,5 @@
+#include <sstream>
+
 #include "utils.h"
 
 namespace WLP64::Compiler {
@@ -13,6 +15,10 @@ std::vector<std::string> string_to_vector(const std::string &str) {
     }
 
     return str_vec;
+}
+
+bool operator==(const Rule &r1, const Rule &r2) {
+    return r1.lhs == r2.lhs && r1.rhs == r2.rhs;
 }
 
 }

@@ -1,3 +1,5 @@
+// Parsing Phase: Sequence of Tokens -> Parse Tree
+
 #include <string>
 #include <map>
 #include <utility>

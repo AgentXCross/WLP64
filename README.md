@@ -8,7 +8,7 @@ This repo contains implementations for a WLP4 compiler, ARM64 assembler (on a su
 
 WLP4 (Waterloo Language Plus Pointers Plus Procedures) is a small, staticlly typed, procedural programming language. It is a subset of C/C++ and is pronounced will-p-four. 
 
-WLP4 supports integer arithmetic, pointers/arrays and pointer arithmetic, dynamic memory allocation, conditional statements, while loops, functions/procedures, and recursion. WLP4 consists of 2 types: long and long*. A long is a 8 bytes signed integer, and a long* is a pointer to an object of type long or NULL. 
+WLP4 supports integer arithmetic, pointers/arrays and pointer arithmetic, dynamic memory allocation, conditional statements, while loops, functions/procedures, and recursion. WLP4 consists of 2 types: long and long*. A long is a 8 byte signed integer, and a long* is a pointer to an object of type long or NULL. 
 
 Instead of the main function being the entry point of a program, a WLP4 program must contain the wain function as the main entry point. The wain function must have exactly 2 parameters. The type of the first parameter can either be long or long*. The type of the second parameter must be a long. When the first parameter is a long*, the input to the program on the command-line is a list of integers. The second parameter implicitly becomes the length of the input array. When the first parameter is a long, the program takes exactly 2 arguments on the command-line.
 
@@ -70,7 +70,7 @@ WLP64/
 
 ## WLP4 Compiler 
 
-The job of the compiler is to convert WLP4 code into ARM64 assembly. The process consists of 4 parts. Scanning/Lexical Analysis converts WLP4 code into a sequence of tokens (A token is a 2-tuple (kind, lexeme)) using Simplified Maximal Munch. Parsing/Syntactic Analysis takes the sequence of tokens and WLP4's context-free grammar (CFG) to ensure the order of tokens is synatactically valid. We use SLR(1) parsing (Simplified Left-to-Right Rightmost Derivation with 1 token lookahead) to generate the programs parse tree. Semantic Analysis augments the parse tree to include types, and checks for semantic errors. Code Generation uses the parse tree to generate ARM64 assembly. 
+The job of the compiler is to convert WLP4 code into ARM64 assembly. The process consists of 4 parts. Scanning/Lexical Analysis converts WLP4 code into a sequence of tokens (A token is a 2-tuple (kind, lexeme)) using Simplified Maximal Munch. Parsing/Syntactic Analysis takes the sequence of tokens and WLP4's context-free grammar (CFG) to ensure the order of tokens is synatactically valid. We use SLR(1) parsing (Simple Left-to-Right Rightmost Derivation in reverse with 1 token lookahead) to generate the programs parse tree. Semantic Analysis augments the parse tree to include types, and checks for semantic errors. Code Generation uses the parse tree to generate ARM64 assembly. 
 
 ```
 WLP64/compiler/
@@ -98,7 +98,17 @@ WLP64/compiler/
 
 ## ARM64 Assembler 
 
+### Scanning/Tokenization
+
+### Pass 1: Building the Symbol Table
+
+### Pass 2: Resolve and Validate
+
+### Pass 3: Encoding Instructions
+
 ## Linker and ARMCOM (Object) Files 
+
+### ARMCOM File Format
 
 ## Loader
 
