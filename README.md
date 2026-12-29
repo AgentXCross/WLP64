@@ -12,9 +12,9 @@ WLP4 supports integer arithmetic, pointers/arrays and pointer arithmetic, dynami
 
 Instead of the main function being the entry point of a program, a WLP4 program must contain the `wain` function as the main entry point. The `wain` function must have exactly 2 parameters. The type of the first parameter can either be long or long*. The type of the second parameter must be a long. When the first parameter is a long*, the input to the program on the command-line is a list of integers. The second parameter implicitly becomes the length of the input array. When the first parameter is a long, the program takes exactly 2 arguments on the command-line.
 
-All procedures in WLP4 must return a long. In all procedures, declarations must always come first. long variables can only be initialized to positive integers or expressions involving only positive integers. long* variables can only be initialized to NULL. 
+All procedures in WLP4 must return a long. In all procedures, declarations must always come first. long variables can only be initialized to positive integers or 0. long* variables can only be initialized to NULL. 
 
-All if-statements must have a corresponding else-statement, even if its empty. else-if statements do not exist. Array indexing with [] is not allowed, instead pointer arithmetic must be used. There is no unary - operator, negative numbers must be initialized using 0 - x. Global variables are not allowed. Conditions can only use comparisions such as ==, !=, <, ... All procedures can only have one return statement.
+All if-statements must have a corresponding else-statement, even if its empty. else-if statements do not exist. Array indexing with [] is not allowed, instead pointer arithmetic must be used. There is no unary - operator, negative numbers must be assigned using 0 - x. Global variables are not allowed. Conditions can only use comparisions such as ==, !=, <, ... All procedures can only have one return statement.
 
 `println()` prints an integer in decimal followed by a newline. `putchar()` prints a single byte as a character. `getchar()` reads one character from standard input and returns its value as a long.
 
