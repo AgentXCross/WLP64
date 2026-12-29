@@ -20,38 +20,41 @@ All if-statements must have a corresponding else-statement, even if its empty. e
 
 Below is an example program showing the restrictive syntax of WLP4. The program takes subtracts one from every element in the input array, makes an identical copy of the array on the heap, and then deletes the array:
 ``` wlp4
-long sub1_map(long *arr, long len) {
-    long negative_one = 0;
+long sub1map(long *arr, long len) {
+    long negativeone = 0;
     long idx = 0;
 
-    negative_one = 0 - 1;
+    negativeone = 0 - 1;
 
     while (idx < len) {
-        *(arr + idx) = *(arr + idx) + negative_one;
+        *(arr + idx) = *(arr + idx) + negativeone;
         idx = idx + 1;
     }
 
-    return factor;
+    return negativeone;
 }
 
 long wain(long *arr, long len) {
     long idx = 0;
-    long another_idx = 0;
+    long anotheridx = 0;
+    long sink = 0;
 
-    sub1_map(arr, len);
+    long *arrcopy = NULL;
 
-    long *arr_copy = new long[len];
+    sink = sub1map(arr, len);
+
+    arrcopy = new long[len];
     while (idx < len) {
-        *(arr_copy + idx) = *(arr + idx);
+        *(arrcopy + idx) = *(arr + idx);
         idx = idx + 1;
     }
 
-    while (another_idx < len) {
-        println(*(arr_copy + another_idx));
-        another_idx = another_idx + 1;
+    while (anotheridx < len) {
+        println(*(arrcopy + anotheridx));
+        anotheridx = anotheridx + 1;
     }
 
-    delete[] arr_copy;
+    delete[] arrcopy;
 
     return 0;
 }

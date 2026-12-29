@@ -1,0 +1,320 @@
+b Fwain
+Fsub1map:
+sub x29, sp, x8
+ldr x0, 8
+b 12
+.8byte 0
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldr x0, 8
+b 12
+.8byte 0
+stur x0, [sp, -8]
+sub sp, sp, x8
+stur x1, [sp, -8]
+sub sp, sp, x8
+ldr x0, 8
+b 12
+.8byte 0
+add x0, x29, x0
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldr x0, 8
+b 12
+.8byte 0
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldr x0, 8
+b 12
+.8byte 1
+add sp, sp, x8
+ldur x1, [sp, -8]
+sub x0, x1, x0
+add sp, sp, x8
+ldur x1, [sp, -8]
+stur x0, [x1, 0]
+L0:
+ldur x0, [x29, -8]
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, 8]
+add sp, sp, x8
+ldur x1, [sp, -8]
+cmp x1, x0
+b.ge L1
+ldur x0, [x29, 16]
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, -8]
+add sp, sp, x8
+ldur x1, [sp, -8]
+mul x0, x0, x8
+add x0, x1, x0
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, 16]
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, -8]
+add sp, sp, x8
+ldur x1, [sp, -8]
+mul x0, x0, x8
+add x0, x1, x0
+ldur x0, [x0, 0]
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, 0]
+add sp, sp, x8
+ldur x1, [sp, -8]
+add x0, x1, x0
+add sp, sp, x8
+ldur x1, [sp, -8]
+stur x0, [x1, 0]
+ldr x0, 8
+b 12
+.8byte -8
+add x0, x29, x0
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, -8]
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldr x0, 8
+b 12
+.8byte 1
+add sp, sp, x8
+ldur x1, [sp, -8]
+add x0, x1, x0
+add sp, sp, x8
+ldur x1, [sp, -8]
+stur x0, [x1, 0]
+b L0
+L1:
+ldur x0, [x29, 0]
+add sp, sp, x8
+ldur x1, [sp, -8]
+add sp, x29, x8
+add sp, sp, x8
+add sp, sp, x8
+br x30
+
+Fwain: 
+ldr x8, 8
+b 12
+.8byte 8
+stur x0, [sp, -8]
+sub sp, sp, x8
+stur x1, [sp, -8]
+sub sp, sp, x8
+stur x30, [sp, -8]
+sub sp, sp, x8
+ldr x0, 8
+b 12
+.8byte init
+blr x0
+add sp, sp, x8
+ldur x30, [sp, -8]
+sub x29, sp, x8
+ldr x0, 8
+b 12
+.8byte 0
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldr x0, 8
+b 12
+.8byte 0
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldr x0, 8
+b 12
+.8byte 0
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldr x0, 8
+b 12
+.8byte -65536
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldr x0, 8
+b 12
+.8byte -16
+add x0, x29, x0
+stur x0, [sp, -8]
+sub sp, sp, x8
+stur x29, [sp, -8]
+sub sp, sp, x8
+stur x30, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, 16]
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, 8]
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldr x0, 8
+b 12
+.8byte Fsub1map
+blr x0
+add sp, sp, x8
+ldur x30, [sp, -8]
+add sp, sp, x8
+ldur x29, [sp, -8]
+add sp, sp, x8
+ldur x1, [sp, -8]
+stur x0, [x1, 0]
+ldr x0, 8
+b 12
+.8byte -24
+add x0, x29, x0
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, 8]
+ldr x1, 8
+b 12
+.8byte new
+stur x30, [sp, -8]
+sub sp, sp, x8
+stur x29, [sp, -8]
+sub sp, sp, x8
+blr x1
+add sp, sp, x8
+ldur x29, [sp, -8]
+add sp, sp, x8
+ldur x30, [sp, -8]
+cmp x0, xzr
+b.ne L2
+ldr x0, 8
+b 12
+.8byte -65536
+L2:
+add sp, sp, x8
+ldur x1, [sp, -8]
+stur x0, [x1, 0]
+L3:
+ldur x0, [x29, 0]
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, 8]
+add sp, sp, x8
+ldur x1, [sp, -8]
+cmp x1, x0
+b.ge L4
+ldur x0, [x29, -24]
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, 0]
+add sp, sp, x8
+ldur x1, [sp, -8]
+mul x0, x0, x8
+add x0, x1, x0
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, 16]
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, 0]
+add sp, sp, x8
+ldur x1, [sp, -8]
+mul x0, x0, x8
+add x0, x1, x0
+ldur x0, [x0, 0]
+add sp, sp, x8
+ldur x1, [sp, -8]
+stur x0, [x1, 0]
+ldr x0, 8
+b 12
+.8byte 0
+add x0, x29, x0
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, 0]
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldr x0, 8
+b 12
+.8byte 1
+add sp, sp, x8
+ldur x1, [sp, -8]
+add x0, x1, x0
+add sp, sp, x8
+ldur x1, [sp, -8]
+stur x0, [x1, 0]
+b L3
+L4:
+L5:
+ldur x0, [x29, -8]
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, 8]
+add sp, sp, x8
+ldur x1, [sp, -8]
+cmp x1, x0
+b.ge L6
+ldur x0, [x29, -24]
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, -8]
+add sp, sp, x8
+ldur x1, [sp, -8]
+mul x0, x0, x8
+add x0, x1, x0
+ldur x0, [x0, 0]
+ldr x1, 8
+b 12
+.8byte print
+stur x30, [sp, -8]
+sub sp, sp, x8
+stur x29, [sp, -8]
+sub sp, sp, x8
+blr x1
+add sp, sp, x8
+ldur x29, [sp, -8]
+add sp, sp, x8
+ldur x30, [sp, -8]
+ldr x0, 8
+b 12
+.8byte -8
+add x0, x29, x0
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldur x0, [x29, -8]
+stur x0, [sp, -8]
+sub sp, sp, x8
+ldr x0, 8
+b 12
+.8byte 1
+add sp, sp, x8
+ldur x1, [sp, -8]
+add x0, x1, x0
+add sp, sp, x8
+ldur x1, [sp, -8]
+stur x0, [x1, 0]
+b L5
+L6:
+ldur x0, [x29, -24]
+ldr x1, 8
+b 12
+.8byte -65536
+cmp x0, x1
+b.eq L7
+ldr x1, 8
+b 12
+.8byte delete
+stur x30, [sp, -8]
+sub sp, sp, x8
+stur x29, [sp, -8]
+sub sp, sp, x8
+blr x1
+add sp, sp, x8
+ldur x29, [sp, -8]
+add sp, sp, x8
+ldur x30, [sp, -8]
+L7:
+ldr x0, 8
+b 12
+.8byte 0
+add sp, x29, x8
+add sp, sp, x8
+add sp, sp, x8
+br x30
+

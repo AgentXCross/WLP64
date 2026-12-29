@@ -10,6 +10,8 @@ std::ostream &operator<<(std::ostream &sink, Type t) {
     } else if (t == Type::LONG_STAR) {
         sink << " : long*";
     }
+
+    return sink;
 }
 
 std::vector<std::string> string_to_vector(const std::string &str) {

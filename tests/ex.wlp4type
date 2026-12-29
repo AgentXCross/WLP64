@@ -1,0 +1,366 @@
+start BOF procedures EOF
+	BOF BOF
+	procedures procedure procedures
+		procedure LONG ID LPAREN params RPAREN LBRACE dcls statements RETURN expr SEMI RBRACE
+			LONG long
+			ID sub1map
+			LPAREN (
+			params paramlist
+				paramlist dcl COMMA paramlist
+					dcl type ID
+						type LONG STAR
+							LONG long
+							STAR *
+						ID arr : long*
+					COMMA ,
+					paramlist dcl
+						dcl type ID
+							type LONG
+								LONG long
+							ID len : long
+			RPAREN )
+			LBRACE {
+			dcls dcls dcl BECOMES NUM SEMI
+				dcls dcls dcl BECOMES NUM SEMI
+					dcls .EMPTY
+					dcl type ID
+						type LONG
+							LONG long
+						ID negativeone : long
+					BECOMES =
+					NUM 0 : long
+					SEMI ;
+				dcl type ID
+					type LONG
+						LONG long
+					ID idx : long
+				BECOMES =
+				NUM 0 : long
+				SEMI ;
+			statements statements statement
+				statements statements statement
+					statements .EMPTY
+					statement lvalue BECOMES expr SEMI
+						lvalue ID : long
+							ID negativeone : long
+						BECOMES =
+						expr expr MINUS term : long
+							expr term : long
+								term factor : long
+									factor NUM : long
+										NUM 0 : long
+							MINUS -
+							term factor : long
+								factor NUM : long
+									NUM 1 : long
+						SEMI ;
+				statement WHILE LPAREN test RPAREN LBRACE statements RBRACE
+					WHILE while
+					LPAREN (
+					test expr LT expr
+						expr term : long
+							term factor : long
+								factor ID : long
+									ID idx : long
+						LT <
+						expr term : long
+							term factor : long
+								factor ID : long
+									ID len : long
+					RPAREN )
+					LBRACE {
+					statements statements statement
+						statements statements statement
+							statements .EMPTY
+							statement lvalue BECOMES expr SEMI
+								lvalue STAR factor : long
+									STAR *
+									factor LPAREN expr RPAREN : long*
+										LPAREN (
+										expr expr PLUS term : long*
+											expr term : long*
+												term factor : long*
+													factor ID : long*
+														ID arr : long*
+											PLUS +
+											term factor : long
+												factor ID : long
+													ID idx : long
+										RPAREN )
+								BECOMES =
+								expr expr PLUS term : long
+									expr term : long
+										term factor : long
+											factor STAR factor : long
+												STAR *
+												factor LPAREN expr RPAREN : long*
+													LPAREN (
+													expr expr PLUS term : long*
+														expr term : long*
+															term factor : long*
+																factor ID : long*
+																	ID arr : long*
+														PLUS +
+														term factor : long
+															factor ID : long
+																ID idx : long
+													RPAREN )
+									PLUS +
+									term factor : long
+										factor ID : long
+											ID negativeone : long
+								SEMI ;
+						statement lvalue BECOMES expr SEMI
+							lvalue ID : long
+								ID idx : long
+							BECOMES =
+							expr expr PLUS term : long
+								expr term : long
+									term factor : long
+										factor ID : long
+											ID idx : long
+								PLUS +
+								term factor : long
+									factor NUM : long
+										NUM 1 : long
+							SEMI ;
+					RBRACE }
+			RETURN return
+			expr term : long
+				term factor : long
+					factor ID : long
+						ID negativeone : long
+			SEMI ;
+			RBRACE }
+		procedures main
+			main LONG WAIN LPAREN dcl COMMA dcl RPAREN LBRACE dcls statements RETURN expr SEMI RBRACE
+				LONG long
+				WAIN wain
+				LPAREN (
+				dcl type ID
+					type LONG STAR
+						LONG long
+						STAR *
+					ID arr : long*
+				COMMA ,
+				dcl type ID
+					type LONG
+						LONG long
+					ID len : long
+				RPAREN )
+				LBRACE {
+				dcls dcls dcl BECOMES NULL SEMI
+					dcls dcls dcl BECOMES NUM SEMI
+						dcls dcls dcl BECOMES NUM SEMI
+							dcls dcls dcl BECOMES NUM SEMI
+								dcls .EMPTY
+								dcl type ID
+									type LONG
+										LONG long
+									ID idx : long
+								BECOMES =
+								NUM 0 : long
+								SEMI ;
+							dcl type ID
+								type LONG
+									LONG long
+								ID anotheridx : long
+							BECOMES =
+							NUM 0 : long
+							SEMI ;
+						dcl type ID
+							type LONG
+								LONG long
+							ID sink : long
+						BECOMES =
+						NUM 0 : long
+						SEMI ;
+					dcl type ID
+						type LONG STAR
+							LONG long
+							STAR *
+						ID arrcopy : long*
+					BECOMES =
+					NULL NULL : long*
+					SEMI ;
+				statements statements statement
+					statements statements statement
+						statements statements statement
+							statements statements statement
+								statements statements statement
+									statements .EMPTY
+									statement lvalue BECOMES expr SEMI
+										lvalue ID : long
+											ID sink : long
+										BECOMES =
+										expr term : long
+											term factor : long
+												factor ID LPAREN arglist RPAREN : long
+													ID sub1map
+													LPAREN (
+													arglist expr COMMA arglist
+														expr term : long*
+															term factor : long*
+																factor ID : long*
+																	ID arr : long*
+														COMMA ,
+														arglist expr
+															expr term : long
+																term factor : long
+																	factor ID : long
+																		ID len : long
+													RPAREN )
+										SEMI ;
+								statement lvalue BECOMES expr SEMI
+									lvalue ID : long*
+										ID arrcopy : long*
+									BECOMES =
+									expr term : long*
+										term factor : long*
+											factor NEW LONG LBRACK expr RBRACK : long*
+												NEW new
+												LONG long
+												LBRACK [
+												expr term : long
+													term factor : long
+														factor ID : long
+															ID len : long
+												RBRACK ]
+									SEMI ;
+							statement WHILE LPAREN test RPAREN LBRACE statements RBRACE
+								WHILE while
+								LPAREN (
+								test expr LT expr
+									expr term : long
+										term factor : long
+											factor ID : long
+												ID idx : long
+									LT <
+									expr term : long
+										term factor : long
+											factor ID : long
+												ID len : long
+								RPAREN )
+								LBRACE {
+								statements statements statement
+									statements statements statement
+										statements .EMPTY
+										statement lvalue BECOMES expr SEMI
+											lvalue STAR factor : long
+												STAR *
+												factor LPAREN expr RPAREN : long*
+													LPAREN (
+													expr expr PLUS term : long*
+														expr term : long*
+															term factor : long*
+																factor ID : long*
+																	ID arrcopy : long*
+														PLUS +
+														term factor : long
+															factor ID : long
+																ID idx : long
+													RPAREN )
+											BECOMES =
+											expr term : long
+												term factor : long
+													factor STAR factor : long
+														STAR *
+														factor LPAREN expr RPAREN : long*
+															LPAREN (
+															expr expr PLUS term : long*
+																expr term : long*
+																	term factor : long*
+																		factor ID : long*
+																			ID arr : long*
+																PLUS +
+																term factor : long
+																	factor ID : long
+																		ID idx : long
+															RPAREN )
+											SEMI ;
+									statement lvalue BECOMES expr SEMI
+										lvalue ID : long
+											ID idx : long
+										BECOMES =
+										expr expr PLUS term : long
+											expr term : long
+												term factor : long
+													factor ID : long
+														ID idx : long
+											PLUS +
+											term factor : long
+												factor NUM : long
+													NUM 1 : long
+										SEMI ;
+								RBRACE }
+						statement WHILE LPAREN test RPAREN LBRACE statements RBRACE
+							WHILE while
+							LPAREN (
+							test expr LT expr
+								expr term : long
+									term factor : long
+										factor ID : long
+											ID anotheridx : long
+								LT <
+								expr term : long
+									term factor : long
+										factor ID : long
+											ID len : long
+							RPAREN )
+							LBRACE {
+							statements statements statement
+								statements statements statement
+									statements .EMPTY
+									statement PRINTLN LPAREN expr RPAREN SEMI
+										PRINTLN println
+										LPAREN (
+										expr term : long
+											term factor : long
+												factor STAR factor : long
+													STAR *
+													factor LPAREN expr RPAREN : long*
+														LPAREN (
+														expr expr PLUS term : long*
+															expr term : long*
+																term factor : long*
+																	factor ID : long*
+																		ID arrcopy : long*
+															PLUS +
+															term factor : long
+																factor ID : long
+																	ID anotheridx : long
+														RPAREN )
+										RPAREN )
+										SEMI ;
+								statement lvalue BECOMES expr SEMI
+									lvalue ID : long
+										ID anotheridx : long
+									BECOMES =
+									expr expr PLUS term : long
+										expr term : long
+											term factor : long
+												factor ID : long
+													ID anotheridx : long
+										PLUS +
+										term factor : long
+											factor NUM : long
+												NUM 1 : long
+									SEMI ;
+							RBRACE }
+					statement DELETE LBRACK RBRACK expr SEMI
+						DELETE delete
+						LBRACK [
+						RBRACK ]
+						expr term : long*
+							term factor : long*
+								factor ID : long*
+									ID arrcopy : long*
+						SEMI ;
+				RETURN return
+				expr term : long
+					term factor : long
+						factor NUM : long
+							NUM 0 : long
+				SEMI ;
+				RBRACE }
+	EOF EOF

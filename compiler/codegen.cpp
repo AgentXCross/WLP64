@@ -513,7 +513,7 @@ void gen_main(std::ostream &sink, const std::unique_ptr<Node> &main_node, CodeGe
 
     pop(sink, Register{30});
 
-    gen_prolog(sink, wain_frame);
+    gen_prolog(sink);
     gen_dcls(sink, main_node->children[wain_dcls_idx], wain_frame, ctx);
     gen_statements(sink, main_node->children[wain_statements_idx], wain_frame, ctx);
     gen_expr(sink, main_node->children[return_expr_idx], wain_frame, ctx);
@@ -526,7 +526,6 @@ void gen_procedure(std::ostream &sink, const std::unique_ptr<Node> &node, CodeGe
     const auto &id_node{node->children[procedure_name_idx]};
     std::string procedure_name{std::get<Token>(id_node->data).lexeme};
 
-    const auto &params_node{node->children[procedure_params_idx]};
     const auto &dcls_node{node->children[procedure_dcl_idx]};
     const auto &statements_node{node->children[procedure_statements_idx]};
     const auto &return_expr_node{node->children[procedure_return_expr_idx]};
@@ -535,7 +534,7 @@ void gen_procedure(std::ostream &sink, const std::unique_ptr<Node> &node, CodeGe
 
     const StackFrame &procedure_stack_frame{ctx.frames.at(procedure_name)};
 
-    gen_prolog(sink, procedure_stack_frame);
+    gen_prolog(sink);
     gen_dcls(sink, dcls_node, procedure_stack_frame, ctx);
     push(sink, Register{1}); // all procedures only ever modify x0 (ret value) and x1 so only x1 need be preserved
     gen_statements(sink, statements_node, procedure_stack_frame, ctx);
@@ -559,7 +558,7 @@ void gen_procedures(std::ostream &sink, const std::unique_ptr<Node> &node, CodeG
     }
 }
 
-void gen_prolog(std::ostream &sink, const StackFrame &frame) {
+void gen_prolog(std::ostream &sink) {
     emit(sink, "sub x29, sp, x8"); // set the stack pointer
 }
 

@@ -38,7 +38,7 @@ void annotate_and_validate_all(Node &node,const ProcedureTable &hierarchical_sym
 void check_main(const Node &node);
 void semantic_check(const Node &node);
 
-void output_typed_parse_tree(const std::unique_ptr<Node> &node, std::ostream &sink, std::size_t depth);
+void output_typed_parse_tree(const std::unique_ptr<Node> &node, std::ostream &sink, std::size_t depth = 0);
 
 void semantic_main(Node &root);
 

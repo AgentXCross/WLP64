@@ -72,7 +72,7 @@ void gen_procedure(std::ostream &sink, const std::unique_ptr<Node> &node, CodeGe
 void gen_procedures(std::ostream &sink, const std::unique_ptr<Node> &node, CodeGenContext &ctx);
 
 // sets the stack pointer
-void gen_prolog(std::ostream &sink, const StackFrame &frame);
+void gen_prolog(std::ostream &sink);
 // pops the entire stack frame
 void gen_epilog(std::ostream &sink, const StackFrame &frame);
 

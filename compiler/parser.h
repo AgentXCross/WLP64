@@ -24,7 +24,7 @@ CFG construct_cfg();
 
 SLR1Automaton construct_automaton();
 
-void output_parse_tree(std::unique_ptr<Node> &node, std::ostream &sink, std::size_t depth = 0);
+void output_parse_tree(const std::unique_ptr<Node> &node, std::ostream &sink, std::size_t depth = 0);
 
 std::unique_ptr<Node> parser_main(std::vector<Token> &tokenized_program);
 

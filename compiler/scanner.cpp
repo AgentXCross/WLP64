@@ -93,7 +93,7 @@ DFAState delta(const DFAState &s, char symbol, const DFA &dfa) {
     }
 
     if (!char_in_vector(symbol, dfa.alphabet)) {
-        throw std::runtime_error{"Scanning Error: Invalid character = " + symbol};
+        throw std::runtime_error{std::string{"Scanning Error: Invalid character = "} + symbol};
     }
 
     for (const DFATransition &t : dfa.transitions) {
