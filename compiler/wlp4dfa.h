@@ -4,12 +4,6 @@
 
 namespace WLP64::Compiler {
 
-const std::string ALPHABET{".ALPHABET"};
-const std::string STATES{".STATES"};
-const std::string TRANSITIONS{".TRANSITIONS"};
-const std::string INPUT{".INPUT"};
-const std::string EMPTY{".EMPTY"};
-
 const std::string WLP4_DFA{
     std::string{".ALPHABET\n"} +
     "a-z\n" +

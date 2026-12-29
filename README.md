@@ -12,7 +12,7 @@ WLP4 supports integer arithmetic, pointers/arrays and pointer arithmetic, dynami
 
 Instead of the main function being the entry point of a program, a WLP4 program must contain the `wain` function as the main entry point. The `wain` function must have exactly 2 parameters. The type of the first parameter can either be `long` or `long*`. The type of the second parameter must be a `long`. When the first parameter is a `long*`, the input to the program on the command-line is a list of integers. The second parameter implicitly becomes the length of the input array. When the first parameter is a `long`, the program takes exactly 2 arguments on the command-line.
 
-All procedures in WLP4 must return a long. In all procedures, declarations must always come first. long variables can only be initialized to positive integers or 0. long* variables can only be initialized to NULL. 
+All procedures in WLP4 must return a long. In all procedures, declarations must always come first. `long` variables can only be initialized to non-negative integers. `long*` variables can only be initialized to `NULL`. 
 
 All `if`-statements must have a corresponding `else`-statement, even if its empty. `else-if` statements do not exist. Array indexing with `[]` is not allowed, instead pointer arithmetic must be used. There is no unary `-` operator, negative numbers must be assigned using `0 - x`. Global variables are not allowed. Conditions can only use comparisions such as `==`, `!=`, `<`, ... All procedures can only have one `return` statement.
 
@@ -120,7 +120,62 @@ make compiler       # Creates the wlp4-compiler executable
 
 ### Scanning/Lexical Analysis
 
+Scanning converts WLP4 source code into a sequence of tokens. A token has a kind (syntactic category) and a lexeme (the actual sequence of chars from the source code). The scanner uses a DFA (Deterministic Finite Automaton) and the SMM (Simplified Maximal Munch) algorithm. 
+
+A DFA is a 5-tuple:
+
+$$M = (Q, \Sigma, \delta, q_0, A)$$
+
+$Q$ is the set of all states, $\Sigma$ is the alphabet (set of all possible characters), $\delta(s, c)$ is a partial transition function mapping a state and input character to a new state, $q_0$ is the initial state, and $A$ is the set of all accepting states. The DFA definition for WLP4 is in [here](compiler/wlp4dfa.h).
+
+The SMM algorithm begins in the initial state. We read in characters one at a time and using the partial transition function, we determine the next state. The mapping is a partial transition function because not all combinations of $\delta(s, c), s \in Q, c \in \Sigma$ are defined. We enter an error state when the mapping isn't defined, we encounter a character not in the alphabet, or we encounter a whitespace. Once in an error state, if we are in an accepting state, we reset the current state back to the initial state, and emit the lexeme we just built up. We can then determine the kind of the token by a combination of the accepting state and the lexeme. If we aren't in an accepting state during an error, the algorithm errors out and the input program was not valid.
+
+Below is a pseudocode representation of the SMM algorithm
+
+```
+input is a sequence of characters of the input
+curr_state = q0
+k = input.length()
+
+i = 0
+lexeme = ""
+
+while (i <= k):
+    if (i == k) next_state = error
+    else next_state = delta(curr_state, input[i])
+
+    if (next_state = error):
+        if (curr_state in accepting_states):
+            emit(lexeme);
+            lexeme = ""
+            curr_state = q0
+        else:
+            ERROR OUT
+        
+        if (i == k) END ALGORITHM
+
+    else:
+        curr_state = next_state
+        lexeme += input[i]
+        i = i + 1;
+```
+
+The output produced by scanning is a sequence of tokens, which is fed into the next phase of the compiler.
+
 ### Parsing/Syntactic Analysis
+
+Parsing converts a sequence of tokens into a parse tree representation of the program. The parser uses WLP4's Context-Free Grammar (CFG) and a SLR(1) bottom-up parsing to determine whether the token sequence forms a syntactically valid WLP4 program. Syntactically valid means that the order of the tokens is valid. For instance, 
+
+A Context-Free Grammar defines the syntactic structure of a language using a collection of production rules. It is is a 4-tuple:
+
+$$G = (N, T, P, S)$$
+
+* $N$ is the set of all non-terminals. Non-terminals represent grammatical structures.
+* $T$ is the set of all terminals. Terminals correspond to token kinds produced by the scanner.
+* $P$ is the set of all production rules. Production rules have the form $A \rightarrow \alpha, A \in N, \alpha \in (N \cup T)*$. 
+* $S$ is the start symbol. The start symbol represents the complete program. The goal of SLR(1) parsing is to use the production rules in reverse to collapse the program into the start symbol.
+
+WLP4's CFG can be found [here](compiler/cfg.h).
 
 ### Semantic Analysis
 
@@ -130,13 +185,15 @@ make compiler       # Creates the wlp4-compiler executable
 
 ## ARM64 Assembler 
 
+### Preprocessing
+
 ### Scanning/Tokenization
 
-### Pass 1: Building the Symbol Table
+### Building the Symbol Table
 
-### Pass 2: Resolve and Validate
+### Resolve
 
-### Pass 3: Encoding Instructions
+### Encoding Instructions and ARMCOM Output
 
 ## Linker and ARMCOM (Object) Files 
 
@@ -145,3 +202,13 @@ make compiler       # Creates the wlp4-compiler executable
 ## Loader
 
 ## CPU Emulator
+
+## ARM64 Runtime Procedures
+
+### init
+
+### new
+
+### delete
+
+### print

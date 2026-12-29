@@ -1,35 +1,11 @@
+#pragma once
+
 #include <string>
 #include <vector>
 
+namespace WLP64::Assembler {
 
-// DFA Section markers (For ASSEMBLY_DFA)
-const std::string ALPHABET      = ".ALPHABET";
-const std::string STATES        = ".STATES";
-const std::string TRANSITIONS   = ".TRANSITIONS";
-const std::string INPUT         = ".INPUT";
-const std::string EMPTY         = ".EMPTY";
-
-struct State {
-    std::string state_name;
-    bool accepting = false;
-    bool error = false;
-};
-
-struct Transition {
-    std::string from_state;
-    std::vector<char> symbols;
-    std::string to_state;
-};
-
-struct DFA {
-    std::vector<char> alphabet;
-    std::vector<State> states;
-    std::vector<Transition> transitions;
-    std::string initial_state;
-};
-
-
-const std::string ASSEMBLY_DFA =
+const std::string ASSEMBLY_DFA{
     std::string{".ALPHABET\n"} +
     "0-9\n" +
     ".\n" +
@@ -107,5 +83,7 @@ const std::string ASSEMBLY_DFA =
     "first1-9_then_digits 0-9 first1-9_then_digits\n" +
     "negative_sign 1-9 negative_sign_then_digits\n" +
     "negative_sign_then_digits 0-9 negative_sign_then_digits\n" +
-    ".INPUT\n";
+    ".INPUT\n"
+};
     
+}

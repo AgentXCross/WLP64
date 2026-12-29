@@ -34,4 +34,7 @@ struct ARMCOM {
     std::vector<ARMCOMEntry> footer;
 };
 
+void write_armcom(std::ostream &sink, const ARMCOM &object); // write the binary
+ARMCOM read_armcom(std::istream &source);
+
 }
