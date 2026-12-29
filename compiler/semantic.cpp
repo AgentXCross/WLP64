@@ -47,7 +47,7 @@ namespace TypeChecking{
 std::vector<Type> collect_arg_types(const Node &arglist_node) {
     std::vector<Type> arg_types{};
 
-    const Node *curr{arglist_node.children.at(0).get()};
+    const Node *curr{&arglist_node};
 
     while (true) {
         arg_types.push_back(curr->type);
@@ -377,7 +377,7 @@ void semantic_check(const Node &node) {
     if (rule == main_rule) check_main(node);
 
     if (rule == procedure_rule) {
-        if (node.children[procedure_return_expr_idx]->type != Type::LONG_STAR) throw std::runtime_error{"Semantic Error: All functions must return type long"};
+        if (node.children[procedure_return_expr_idx]->type != Type::LONG) throw std::runtime_error{"Semantic Error: All functions must return type long"};
     }
 
     for (const auto &child : node.children) {

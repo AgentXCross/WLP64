@@ -24,6 +24,6 @@ CFG construct_cfg();
 
 SLR1Automaton construct_automaton();
 
-std::unique_ptr<Node> parser_main(const std::vector<Token> &tokenized_program);
+std::unique_ptr<Node> parser_main(std::vector<Token> &tokenized_program);
 
 }

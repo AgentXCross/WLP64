@@ -687,4 +687,11 @@ void init_codegen_context(CodeGenContext &ctx, const std::unique_ptr<Node> &root
     }
 }
 
+void codegen_main(const std::unique_ptr<Node> &root, std::ostream &sink) {
+    CodeGenContext ctx{};
+    init_codegen_context(ctx, root);
+
+    gen_procedures(sink, root->children[1], ctx);
+}
+
 }

@@ -80,4 +80,6 @@ void gen_arglist(std::ostream &sink, const std::unique_ptr<Node> &node, const St
 
 void init_codegen_context(CodeGenContext &ctx, const std::unique_ptr<Node> &root);
 
+void codegen_main(const std::unique_ptr<Node> &root, std::ostream &sink);
+
 }
