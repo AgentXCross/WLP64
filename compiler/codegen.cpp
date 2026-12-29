@@ -125,7 +125,7 @@ void gen_expr(std::ostream &sink, const std::unique_ptr<Node> &node, const Stack
         }
     } else if (rule == expr_minus) {
         const std::unique_ptr<Node> &first_arg{node->children[0]};
-        const std::unique_ptr<Node> &second_arg{node->children[0]};
+        const std::unique_ptr<Node> &second_arg{node->children[2]};
 
         if (is_type_long(first_arg) && is_type_long(second_arg)) {
             gen_expr(sink, first_arg, frame, ctx);
@@ -311,11 +311,11 @@ void gen_test(
     int branch_label_num 
 ) {
     // if (!optimize_simple_test(node, frame, ctx)) {
-    //     gen_expr(node->children[0], frame, ctx);
-    //     push(Register{0});
+    gen_expr(sink, node->children[0], frame, ctx);
+    push(sink, Register{0});
 
-    //     gen_expr(node->children[2], frame, ctx);
-    //     pop(Register{1});
+    gen_expr(sink, node->children[2], frame, ctx);
+    pop(sink, Register{1});
     // }
 
     // lhs is in x1 and rhs is in x0
@@ -453,6 +453,7 @@ void gen_statements(std::ostream &sink, const std::unique_ptr<Node> &node, const
     if (std::get<Rule>(node->data) == statements_rule) {
         gen_statements(sink, node->children[0], frame, ctx);
         gen_statement(sink, node->children[1], frame, ctx);
+    } else if (std::get<Rule>(node->data).rhs[0] == ".EMPTY") {
     } else {
         throw std::logic_error{"Unexpected Error: Unknown statements rule"};
     }
@@ -612,7 +613,9 @@ void init_codegen_context(CodeGenContext &ctx, const std::unique_ptr<Node> &root
         std::vector<const Node *> declarations{};
         const Node *dcls_node{root->children[wain_dcls_idx].get()};
 
-        while (rule.rhs[0] != ".EMPTY") {
+        while (std::get<Rule>(dcls_node->data) == dcls_rule_num ||
+                std::get<Rule>(dcls_node->data) == dcls_rule_null
+        ) {
             declarations.push_back(dcls_node->children[1].get());
             dcls_node = dcls_node->children[0].get();
         }

@@ -56,12 +56,14 @@ std::vector<Type> collect_arg_types(const Node &arglist_node) {
 
         curr = curr->children.at(2).get();
     }
+
+    return arg_types;
 }
 
 void add_parameter(const Node &dcl_node, ProcedureInfo &info) {
     std::string param_name{std::get<Token>(dcl_node.children[1]->data).lexeme};
 
-    if (info.symbol_table.find(param_name) != info.symbol_table.find(param_name)) {
+    if (info.symbol_table.find(param_name) != info.symbol_table.end()) {
         throw std::runtime_error{"Semantic Error: Two instances of identifier \"" + param_name + "\" in parameter list"};
     }
 
@@ -208,7 +210,7 @@ void annotate_and_validate_types(
         } else if (rule == factor_id) {
             std::string id{std::get<Token>(node.children[0]->data).lexeme};
 
-            if (curr_symbol_table.find(id) != curr_symbol_table.end()) {
+            if (curr_symbol_table.find(id) == curr_symbol_table.end()) {
                 throw std::runtime_error{"Semantic Error: Use of an undeclared variable \"" + id + "\" in " + curr_procedure_name};
             }
 
@@ -247,7 +249,6 @@ void annotate_and_validate_types(
 
             if (curr_symbol_table.find(id) != curr_symbol_table.end()) throw std::runtime_error{"Semantic Error: Local variable \"" + id + "\" name clash with function call in " + curr_procedure_name};
             if (hierarchical_symbol_table.find(id) == hierarchical_symbol_table.end()) throw std::runtime_error{"Semantic Error: No declaration for function \"" + id + "\" in " + curr_procedure_name};
-            if (!hierarchical_symbol_table.at(id).param_types.empty()) throw std::runtime_error{"Semantic Error: Function \"" + id + "\" expects arguments in " + curr_procedure_name};
 
             std::vector<Type> arg_types{collect_arg_types(*node.children[2])};
 
@@ -376,7 +377,7 @@ void semantic_check(const Node &node) {
     if (rule == main_rule) check_main(node);
 
     if (rule == procedure_rule) {
-        if (node.children[9]->type != Type::LONG_STAR) throw std::runtime_error{"Semantic Error: All functions must return type long"};
+        if (node.children[procedure_return_expr_idx]->type != Type::LONG_STAR) throw std::runtime_error{"Semantic Error: All functions must return type long"};
     }
 
     for (const auto &child : node.children) {
