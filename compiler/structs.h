@@ -10,6 +10,7 @@
 #include <set>
 #include <unordered_map>
 #include <stdexcept>
+#include <utility>
 
 namespace WLP64::Compiler {
 
@@ -33,6 +34,9 @@ struct Node { // Parse tree node
     std::variant<Rule, Token> data; // Rule implies internal node, Token implies terminal node
     std::vector<std::unique_ptr<Node>> children;
     Type type{Type::NONE};
+
+    Node(std::variant<Rule, Token> data, std::vector<std::unique_ptr<Node>> children, Type type):
+        data{std::move(data)}, children{std::move(children)}, type{type} {}
 
     bool is_leaf_node() const {
         if (std::holds_alternative<Token>(data)) return true;

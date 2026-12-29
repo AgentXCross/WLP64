@@ -50,7 +50,7 @@ std::vector<Type> collect_arg_types(const Node &arglist_node) {
     const Node *curr{&arglist_node};
 
     while (true) {
-        arg_types.push_back(curr->type);
+        arg_types.push_back(curr->children[0]->type);
 
         if (std::get<Rule>(curr->data) == arglist_expr) break;
 

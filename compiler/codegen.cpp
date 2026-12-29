@@ -15,7 +15,7 @@ bool is_type_long(const std::unique_ptr<Node> &node) {
 }
 
 bool is_type_long_star(const std::unique_ptr<Node> &node) {
-    return !is_type_long(node);
+    return node->type == Type::LONG_STAR;
 }
 
 Type get_dcl_type(const Node *dcl_node) {
@@ -691,6 +691,7 @@ void codegen_main(const std::unique_ptr<Node> &root, std::ostream &sink) {
     CodeGenContext ctx{};
     init_codegen_context(ctx, root);
 
+    emit(sink, "b Fwain");
     gen_procedures(sink, root->children[1], ctx);
 }
 

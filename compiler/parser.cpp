@@ -126,10 +126,12 @@ std::unique_ptr<Node> parser_main(std::vector<Token> &tokenized_program) {
         if (reducing_rule) { // reduce, pop from both stacks and make a new node parent
             const Rule &rule{cfg.production_rules.at(*reducing_rule)};
 
+            std::size_t rhs_size{rule.rhs == std::vector<std::string>{".EMPTY"} ? 0 : rule.rhs.size()};
+
             auto new_parent{std::make_unique<Node>(rule, std::vector<std::unique_ptr<Node>>{}, Type::NONE)};
             new_parent->children.resize(rule.rhs.size());
 
-            for (std::size_t i{rule.rhs.size()}; i > 0; --i) {
+            for (std::size_t i{rhs_size}; i > 0; --i) {
                 new_parent->children.at(i - 1) = std::move(symbol_stack.back());
                 symbol_stack.pop_back();
                 state_stack.pop_back();
