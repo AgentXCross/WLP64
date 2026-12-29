@@ -1,6 +1,8 @@
 long sub1_map(long *arr, long len) {
-    long negative_one = 0 - 1;
+    long negative_one = 0;
     long idx = 0;
+
+    negative_one = 0 - 1;
 
     while (idx < len) {
         *(arr + idx) = *(arr + idx) + negative_one;

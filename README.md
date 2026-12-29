@@ -21,8 +21,10 @@ All if-statements must have a corresponding else-statement, even if its empty. e
 Below is an example program showing the restrictive syntax of WLP4. The program takes subtracts one from every element in the input array, makes an identical copy of the array on the heap, and then deletes the array:
 ``` wlp4
 long sub1_map(long *arr, long len) {
-    long negative_one = 0 - 1;
+    long negative_one = 0;
     long idx = 0;
+
+    negative_one = 0 - 1;
 
     while (idx < len) {
         *(arr + idx) = *(arr + idx) + negative_one;
@@ -76,6 +78,8 @@ The job of the compiler is to convert WLP4 code into ARM64 assembly. The process
 
 ```
 WLP64/compiler/
+├── compiler.h/cpp      # Compiler Entry Point
+├── main.cpp            # Compiler Entry Point for running it independently
 ├── structs.h           # Compiler structures
 ├── rules.h             # CFG production rules
 ├── cfg.h               # WLP4 context-free grammar

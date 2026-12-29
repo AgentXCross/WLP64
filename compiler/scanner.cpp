@@ -244,6 +244,12 @@ DFA construct_dfa() {
     return DFA{alphabet, initial_state, states, transitions};
 }
 
+void output_tokens(const std::vector<Token> &tokenized_program, std::ostream &sink) {
+    for (auto it{tokenized_program.begin()}; it != tokenized_program.end(); ++it) {
+        sink << it->kind << " " << it->lexeme << "\n";
+    }
+}
+
 std::vector<Token> scanner_main(std::istream &source) {
     std::vector<Token> tokenized_program{};
     std::string source_code_line{};

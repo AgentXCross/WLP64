@@ -2,6 +2,7 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
+#include <memory>
 
 #include "structs.h"
 
@@ -36,6 +37,8 @@ void annotate_and_validate_all(Node &node,const ProcedureTable &hierarchical_sym
 // ensure return type is long, parameters have different names, second param must be long
 void check_main(const Node &node);
 void semantic_check(const Node &node);
+
+void output_typed_parse_tree(const std::unique_ptr<Node> &node, std::ostream &sink, std::size_t depth);
 
 void semantic_main(Node &root);
 

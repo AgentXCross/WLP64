@@ -49,6 +49,8 @@ std::vector<Token> smm(const DFA &dfa, int line_num, std::string &wlp4_line);
 // Constructs the DFA using the DFA definition from wlp4dfa.h
 DFA construct_dfa();
 
+void output_tokens(const std::vector<Token> &tokenized_program, std::ostream &sink);
+
 // main function, converts WLP4 source code from a source to sequence of tokens
 std::vector<Token> scanner_main(std::istream &source);
 

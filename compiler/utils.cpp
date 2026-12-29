@@ -4,6 +4,14 @@
 
 namespace WLP64::Compiler {
 
+std::ostream &operator<<(std::ostream &sink, Type t) {
+    if (t == Type::LONG) {
+        sink << " : long";
+    } else if (t == Type::LONG_STAR) {
+        sink << " : long*";
+    }
+}
+
 std::vector<std::string> string_to_vector(const std::string &str) {
     std::istringstream iss{str};
 

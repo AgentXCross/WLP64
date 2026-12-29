@@ -1,6 +1,8 @@
 #include <deque>
 #include <sstream>
 #include <set>
+#include <iostream>
+#include <string>
 
 #include "parser.h"
 #include "cfg.h"
@@ -84,6 +86,27 @@ SLR1Automaton construct_automaton() {
     }
 
     return SLR1Automaton{transitions, reductions, accept_state, accept_rule};
+}
+
+void output_parse_tree(const std::unique_ptr<Node> &node, std::ostream &sink, std::size_t depth) {
+    sink << std::string(depth, '\t');
+
+    if (node->is_leaf_node()) {
+        const Token &token{std::get<Token>(node->data)};
+        sink << token.kind << " " << token.lexeme << '\n';
+    } else {
+        const Rule &rule{std::get<Rule>(node->data)};
+
+        sink << rule.lhs;
+        for (const std::string &symbol : rule.rhs) {
+            sink << " " << symbol;
+        }
+        sink << '\n';
+
+        for (const auto &child : node->children) {
+            output_parse_tree(child, sink, depth + 1);
+        }
+    }
 }
 
 std::unique_ptr<Node> parser_main(std::vector<Token> &tokenized_program) {

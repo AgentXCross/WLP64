@@ -1,5 +1,6 @@
 #include <variant>
 #include <vector>
+#include <iostream>
 
 #include "semantic.h"
 #include "rules.h"
@@ -240,7 +241,9 @@ void annotate_and_validate_types(
 
             if (hierarchical_symbol_table.at(curr_procedure_name).declaration_order <
                 hierarchical_symbol_table.at(id).declaration_order
-            ) { throw std::runtime_error{"Semantic Error: Function \"" + id + " \" is declared before \"" + curr_procedure_name + " \""}; }
+            ) { 
+                throw std::runtime_error{"Semantic Error: Function \"" + id + "\" called before declaration"}; 
+            }
 
             node.type = Type::LONG; 
 
@@ -249,6 +252,12 @@ void annotate_and_validate_types(
 
             if (curr_symbol_table.find(id) != curr_symbol_table.end()) throw std::runtime_error{"Semantic Error: Local variable \"" + id + "\" name clash with function call in " + curr_procedure_name};
             if (hierarchical_symbol_table.find(id) == hierarchical_symbol_table.end()) throw std::runtime_error{"Semantic Error: No declaration for function \"" + id + "\" in " + curr_procedure_name};
+
+            if (hierarchical_symbol_table.at(curr_procedure_name).declaration_order <
+                hierarchical_symbol_table.at(id).declaration_order
+            ) {
+                throw std::runtime_error{"Semantic Error: Function \"" + id + "\" called before declaration"};
+            }
 
             std::vector<Type> arg_types{collect_arg_types(*node.children[2])};
 
@@ -382,6 +391,27 @@ void semantic_check(const Node &node) {
 
     for (const auto &child : node.children) {
         semantic_check(*child);
+    }
+}
+
+void output_typed_parse_tree(const std::unique_ptr<Node> &node, std::ostream &sink, std::size_t depth) {
+    sink << std::string(depth, '\t');
+
+    if (node->is_leaf_node()) {
+        const Token &token{std::get<Token>(node->data)};
+        sink << token.kind << " " << token.lexeme << node->type << '\n';
+    } else {
+        const Rule &rule{std::get<Rule>(node->data)};
+
+        sink << rule.lhs;
+        for (const std::string &symbol : rule.rhs) {
+            sink << " " << symbol;
+        }
+        sink << node->type << '\n';
+
+        for (const auto &child : node->children) {
+            output_typed_parse_tree(child, sink, depth + 1);
+        }
     }
 }
 
