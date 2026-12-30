@@ -4,6 +4,12 @@
 
 This repo contains implementations for a WLP4 compiler, ARM64 assembler (on a subset of instructions), linker, loader, and a CPU emulator, all written in C++17 using a primarily procedural approach. 
 
+## Disclaimer
+
+WLP64 is an personal project developed independently beyond the scope of the University of Waterloo's CS 241 course. 
+
+This project builds on concepts introduced in CS 241, but it has been substantially extended and modified. None of the code in this entire repository is copied from any code written by myself in CS 241 assignments. 
+
 ## What is WLP4?
 
 WLP4 (Waterloo Language Plus Pointers Plus Procedures) is a small, statically typed, procedural programming language. It is a small subset of C/C++ and is pronounced will-p-four. 
