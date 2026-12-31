@@ -1,2 +1,19 @@
 cs241
 .vscode
+
+# Development Makefile
+Makefile.dev
+
+# Executables
+wlp64-compiler
+
+# Private compiler source
+compiler/codegen.cpp
+compiler/parser.cpp
+compiler/cfg.h 
+compiler/scanner.cpp 
+compiler/semantic.cpp
+
+# Build
+/build/
+build-compiler-lib.sh

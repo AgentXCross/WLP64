@@ -6,9 +6,12 @@ This repo contains implementations for a WLP4 compiler, ARM64 assembler (on a su
 
 ## Disclaimer
 
-WLP64 is an personal project developed independently beyond the scope of the University of Waterloo's CS 241 course. 
+WLP64 is a personal project developed independently beyond the scope of the University of Waterloo's CS 241 course. 
 
 This project builds on concepts introduced in CS 241, but it has been substantially extended and modified. None of the code in this entire repository is copied from any code written by myself in CS 241 assignments. 
+
+The compiler implementations are distributed as precompiled static libraries rather than source code. 
+The source code for the remaining components, including the assembler, linker, loader, and CPU emulator, are publicly available, as they differ substantially from the coursework.
 
 ## What is WLP4?
 
@@ -98,17 +101,34 @@ WLP64/compiler/
 ├── parser.h/cpp        # Parsing/Syntactic Analysis
 ├── semantic.h/cpp      # Semantic Analysis
 ├── codegen.h/cpp       # Code Generation
-└── optimizer.h/cpp     # Code Generation Optimizations
+├── optimizer.h/cpp     # Code Generation Optimizations
+└── lib/                # Compiler Distribution
+    ├── macos-arm64/
+    │   └── libwlp64compiler.a
+    ├── macos-x86_64/
+    │   └── libwlp64compiler.a
+    └── linux-x86_64/
+        └── libwlp64compiler.a
 ```
 
 ### Building and Running the Compiler
 
 These commands build only the compiler. Use these commands if you want to produce the intermediates of the compiler. 
 
-From the top level,
+The compiler implementation is distributed as a precompiled static library (libwlp64compiler.a). Its source code is not publicly distributed.
+
+Libaries are provided for the following platforms:
+
+| Platform | Architecture |
+|---|---|
+| macOS | ARM64 (Apple Silicon) |
+| macOS | x86-64 (Intel) |
+| Intel | x86-64 (Intel/AMD) |
+
+The Makefile automatically selects the appropriate library for the user's operating system and architecture. A compatible C++17 compiler is required. From the top level,
 
 ```bash
-make compiler       # Creates the wlp4-compiler executable
+make compiler
 ./wlp4-compiler [flag] <input.wlp4>
 ```
 
@@ -132,7 +152,7 @@ A DFA is a 5-tuple:
 
 $$M = (Q, \Sigma, \delta, q_0, A)$$
 
-$Q$ is the set of all states, $\Sigma$ is the alphabet (set of all possible characters), $\delta(s, c)$ is a partial transition function mapping a state and input character to a new state, $q_0$ is the initial state, and $A$ is the set of all accepting states. The DFA definition for WLP4 is in [here](compiler/wlp4dfa.h).
+$Q$ is the set of all states, $\Sigma$ is the alphabet (set of all possible characters), $\delta(s, c)$ is a partial transition function mapping a state and input character to a new state, $q_0$ is the initial state, and $A$ is the set of all accepting states. The DFA definition for WLP4 is provided [here](compiler/wlp4dfa.h). It is written entirely by me. 
 
 The SMM algorithm begins in the initial state. We read in characters one at a time and using the partial transition function, we determine the next state. The mapping is a partial transition function because not all combinations of $\delta(s, c), s \in Q, c \in \Sigma$ are defined. We enter an error state when the mapping isn't defined, we encounter a character not in the alphabet, or we encounter a whitespace. Once in an error state, if we are in an accepting state, we reset the current state back to the initial state, and emit the lexeme we just built up. We can then determine the kind of the token by a combination of the accepting state and the lexeme. If we aren't in an accepting state during an error, the algorithm errors out and the input program was not valid.
 
@@ -181,7 +201,7 @@ $$G = (N, T, P, S)$$
 * $P$ is the set of all production rules. Production rules have the form $A \rightarrow \alpha, A \in N, \alpha \in (N \cup T)*$. 
 * $S$ is the start symbol. The start symbol represents the complete program. The goal of SLR(1) parsing is to use the production rules in reverse to collapse the program into the start symbol.
 
-WLP4's CFG can be found [here](compiler/cfg.h).
+WLP4's CFG is not publicly provided.
 
 ### Semantic Analysis
 
