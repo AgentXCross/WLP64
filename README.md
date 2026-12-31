@@ -4,6 +4,17 @@
 
 This repo contains implementations for a WLP4 compiler, ARM64 assembler (on a subset of instructions), linker, loader, and a CPU emulator, all written in C++17 using a primarily procedural approach. 
 
+## Table of Contents
+- [Disclaimer](#disclaimer)
+- [What is WLP4](#what-is-wlp4)
+- [Repo Structure](#root-repo-structure)
+- [WLP4 Compiler](#wlp4-compiler)
+- [ARM64 Assembler](#arm64-assembler)
+- [Linker and ARMCOM Files](#linker-and-armcom-object-files)
+- [Loader](#loader)
+- [CPU Emulator](#cpu-emulator)
+- [ARM64 Runtime Procedures](#arm64-runtime-procedures)
+
 ## Disclaimer
 
 WLP64 is a personal project developed independently beyond the scope of the University of Waterloo's CS 241 course. 
@@ -115,7 +126,7 @@ WLP64/compiler/
 
 These commands build only the compiler. Use these commands if you want to produce the intermediates of the compiler. 
 
-The compiler implementation is distributed as a precompiled static library (libwlp64compiler.a). Its source code is not publicly distributed.
+The compiler implementation is distributed as a precompiled static library (libwlp64compiler.a). Its source code is not publicly distributed. Only the headers are publicly available.
 
 Libaries are provided for the following platforms:
 
