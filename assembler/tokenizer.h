@@ -59,4 +59,6 @@ struct TokenizedAssembly {
     std::unordered_set<std::string> exports;
 };
 
+DFA construct_dfa();
+
 }
