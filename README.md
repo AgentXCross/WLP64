@@ -1,8 +1,8 @@
-<img src="WLP64.png" alt="WLP64" width="450">
+<p>
+  <img src="WLP64.png" alt="WLP64" width="450">
+</p>
 
-<br> </br>
-
-<img src="compiler/compiler_banner.png" alt="WLP64" width="900">
+<img src="compiler/compiler.png" alt="WLP64" width="700">
 
 **Still in development**
 
