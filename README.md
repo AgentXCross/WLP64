@@ -1,12 +1,10 @@
-<p>
-  <img src="WLP64.png" alt="WLP64" width="450">
-</p>
-
-<img src="compiler/compiler.png" alt="WLP64" width="700">
+<img src="WLP64.png" alt="WLP64" width="450">
 
 **Still in development**
 
 This repo contains implementations for a WLP4 compiler, ARM64 assembler (on a subset of instructions), linker, loader, and a CPU emulator, all written in C++17 using a primarily procedural approach. 
+
+<img src="compiler/compiler.png" alt="WLP64" width="700">
 
 ## Table of Contents
 - [Disclaimer](#disclaimer)
